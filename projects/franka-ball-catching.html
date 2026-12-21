@@ -27,7 +27,7 @@
     <section class="case-hero section-wrap" aria-labelledby="case-title">
       <p class="eyebrow">CARNEGIE MELLON · ROBOT AUTONOMY · FALL 2026</p>
       <h1 id="case-title">Franka <em>ball catching</em></h1>
-      <p class="case-lead">Our team explored how a Franka Panda could catch a thrown table-tennis ball in a box held by its gripper. I developed the camera perception and calibration pipeline to estimate the ball's motion in the robot's coordinate frame.</p>
+      <p class="case-lead">Our team explored how a Franka Panda could catch a thrown table-tennis ball in a box held by its gripper. I contributed to the literature review and formulation of the reinforcement-learning problem, and developed the camera perception and calibration pipeline to estimate the ball's motion in the robot's coordinate frame.</p>
       <div class="case-tags"><span>RealSense D435</span><span>RGB-D perception</span><span>Trajectory prediction</span><span>ROS</span><span>MuJoCo / robosuite</span><span>CrossQ</span></div>
       <div class="hero-actions"><a class="button button-dark" href="https://github.com/cmu-ri-mrsd28-shared/robot-autonomy-project" target="_blank" rel="noopener noreferrer">View GitHub repository <span aria-hidden="true">↗</span></a></div>
     </section>
@@ -42,8 +42,10 @@
     </div>
     <div class="case-content section-wrap">
       <section class="case-section" aria-labelledby="contribution-title">
-        <h2 id="contribution-title">My contribution</h2>
+        <h2 id="contribution-title">My contributions</h2>
         <div>
+          <p><strong>Literature review.</strong> Reviewed prior work on robotic ball catching, dynamic manipulation, and reinforcement learning to inform the project approach.</p>
+          <p><strong>RL problem formulation.</strong> Contributed to modeling ball catching as a reinforcement-learning problem, considering the state observations, action representation, and reward design.</p>
           <p><strong>Ball tracking.</strong> Built the RealSense D435 capture and tracking pipeline using aligned RGB and depth frames to estimate the ball's 3D position. Used timestamped position samples to estimate velocity and predict its position over a short horizon.</p>
           <p><strong>Camera calibration.</strong> Built a workflow for calibrating the camera to the Panda base frame using robot pose samples and detected ball positions, with tools for refitting the transform and inspecting calibration errors.</p>
           <p><strong>Testing.</strong> Measured 59.6 fresh RGB-D pairs per second on the physical D435 and added synthetic tracking tests covering velocity, missing detections, outliers, and prediction.</p>

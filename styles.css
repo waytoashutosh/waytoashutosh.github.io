@@ -34,3 +34,9 @@
 .project-links{display:flex;flex-wrap:wrap;gap:0 22px}
 .case-gallery.case-gallery-single{grid-template-columns:1fr}
 .case-gallery-single .case-figure>img{height:auto;max-height:540px;object-fit:contain}
+
+/* Humanoid stair-locomotion project photo */
+.visual-humanoid-photo{display:flex;align-items:center;justify-content:center;background:#e3e7de}
+.visual-humanoid-photo>img{display:block;width:100%;height:100%;object-fit:contain}
+.visual-humanoid-photo .visual-caption{justify-content:flex-end}
+.visual-humanoid-photo .mini-pill{color:#304437;background:#f6f5f0ea;border:1px solid #b6c0ab}

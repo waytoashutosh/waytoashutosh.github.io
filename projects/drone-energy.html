@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5f0">
+  <meta name="description" content="Physics-guided UAV energy prediction and evaluation under distribution shift, a CMU Introduction to Deep Learning team project.">
+  <meta property="og:title" content="Physics-guided drone energy prediction — Ashutosh Kumar">
+  <meta property="og:description" content="Adaptive temporal convolutional networks and reproducible evaluation of drone energy predictions on unseen windy flights.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://waytoashutosh.github.io/projects/drone-energy.html">
+  <meta property="og:image" content="https://waytoashutosh.github.io/assets/projects/drone-energy-learning-curve.png">
+  <meta property="og:image:alt" content="Learning curves for drone power and energy prediction">
+  <link rel="canonical" href="https://waytoashutosh.github.io/projects/drone-energy.html">
+  <title>Physics-guided drone energy prediction — Ashutosh Kumar</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="stylesheet" href="../styles.css?v=1388b8f1439c">
+  <link rel="stylesheet" href="./rl-agent.css?v=65a3a9e56b50">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header case-header">
+    <a class="wordmark" href="../index.html" aria-label="Ashutosh Kumar, home"><span>Ashutosh Kumar</span></a>
+    <a class="text-link" href="../index.html#work"><span aria-hidden="true">↖</span> All projects</a>
+  </header>
+  <main id="main">
+    <section class="case-hero section-wrap" aria-labelledby="case-title">
+      <p class="eyebrow">CARNEGIE MELLON · 11-785 INTRODUCTION TO DEEP LEARNING · FALL 2026</p>
+      <h1 id="case-title">Physics-guided <em>drone energy prediction</em></h1>
+      <p class="case-lead">Our team studied whether data-driven power and energy models for UAVs generalize to unseen flight conditions. I developed an adaptive temporal convolutional model that learns corrections to aerodynamic power terms, and evaluated its performance under wind shift and limited training data.</p>
+      <div class="case-tags"><span>PyTorch</span><span>Temporal convolutional networks</span><span>LSTM</span><span>Physics-guided learning</span><span>Distribution shift</span></div>
+      <div class="hero-actions"><a class="button button-dark" href="https://github.com/wouyang26/idl_project_38" target="_blank" rel="noopener noreferrer">View GitHub repository <span aria-hidden="true">↗</span></a></div>
+    </section>
+    <div class="case-gallery case-gallery-single section-wrap">
+      <figure class="case-figure"><img src="../assets/projects/drone-energy-learning-curve.png" width="1500" height="570" alt="Power MAPE and regime energy error against the number of training flights, comparing adaptive physics, refitted Liu, residual TCN, and plain TCN."><figcaption><strong>Learning curves across training-data budgets</strong>Recorded experiment results on 35 unique paper-test flights. The adaptive and residual models outperform the plain TCN at most reduced-data budgets. Reduced budgets use three training subsets; the full-data point uses one seed.</figcaption></figure>
+    </div>
+    <div class="case-content section-wrap">
+      <section class="case-section" aria-labelledby="contribution-title">
+        <h2 id="contribution-title">My contributions</h2>
+        <div>
+          <p><strong>Adaptive physics model.</strong> Developed an s-TCN that learns a bounded, time-varying multiplier for each of the induced, profile, and parasitic terms of the Liu power model. The multipliers initialize to one, and the physics coefficients are fitted only on the selected training flights.</p>
+          <p><strong>Reproducible experiments.</strong> Implemented a training and evaluation runner for 105 configurations, covering wind, route and date holdouts, matched controls, and seven training-data budgets. Validated checkpoint metadata, flight membership, and energy accounting across climb, cruise and descent.</p>
+          <p><strong>Baseline experiments.</strong> Worked on small-LSTM baseline experiments and corrected an evaluation bug.</p>
+          <p><a class="text-link" href="https://github.com/wouyang26/idl_project_38/pull/12" target="_blank" rel="noopener noreferrer">Adaptive-physics contribution ↗</a> &nbsp; <a class="text-link" href="https://github.com/wouyang26/idl_project_38/pull/8" target="_blank" rel="noopener noreferrer">Evaluation fix ↗</a></p>
+        </div>
+      </section>
+      <section class="case-section" aria-labelledby="method-title">
+        <h2 id="method-title">Method</h2>
+        <div><p>The team reproduced the original UAV deep energy models in PyTorch, using 187 real flight records. We compared temporal convolutional networks and recurrent models, physics-based power estimates, and hybrid models. Held-out operating conditions and matched data-size controls were used to investigate generalization.</p><p>Instead of predicting power entirely from data or adding a single residual, the adaptive model adjusts individual physics terms using recent flight measurements. The learned corrections stay between 0.5 and 2 times their fitted values.</p></div>
+      </section>
+      <section class="case-section" aria-labelledby="results-title">
+        <h2 id="results-title">Evaluation</h2>
+        <div><p><strong>25% less energy underprediction.</strong> On the same 20 unseen windy flights, averaged over three seeds, mean underprediction was 1.234 Wh per flight for the plain leaky TCN, 1.047 Wh for the residual model, and 0.923 Wh for the adaptive model. Cruise accounted for the largest improvement in signed energy error.</p><p>Power MAPE for this comparison was 11.91%, 11.25%, and 11.16%, respectively.</p><p><strong>Limitations.</strong> The result is from a single dataset and a specific wind holdout. The adaptive model still underpredicted energy on average and performed worse than both baselines on underprediction in the wind-exposed control.</p><p><a class="text-link" href="https://github.com/wouyang26/idl_project_38/blob/main/docs/experiments/adaptive_physics/README.md" target="_blank" rel="noopener noreferrer">Full experiment report and reproduction instructions ↗</a></p></div>
+      </section>
+    </div>
+  </main>
+  <footer class="case-footer section-wrap"><p>Ashutosh Kumar / Robotics Engineer</p><a class="text-link" href="../index.html#work">Back to selected projects <span aria-hidden="true">↗</span></a></footer>
+</body>
+</html>
